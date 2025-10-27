@@ -53,18 +53,28 @@ def parse_box(box: BoxFigure) -> FlukaBox:
     RPP is a parallelepiped with sides parallel to the coordinate axes.
     In case the box to parse has rotation applied, we throw an error.
     """
-    if (box.rotation[0] != 0 or box.rotation[1] != 0 or box.rotation[2] != 0):
-        raise ValueError("Rotation of box is not supported for Fluka")
-
+    # Check if rotation is applied - if any rotation component is non-zero, throw error
+    if any(r != 0 for r in box.rotation):
+        raise ValueError("Box with rotation cannot be converted to Fluka RPP (parallelepiped with sides parallel to coordinate axes)")
+    
+    # Create FlukaBox and calculate min/max coordinates
     fluka_box = FlukaBox()
+    
+    # Calculate min/max coordinates based on center position and dimensions
+    # Assuming the box position is its center and it has width, height, depth attributes
+    half_width = box.width / 2
+    half_height = box.height / 2  
+    half_depth = box.depth / 2
+    
+    fluka_box.x_min = box.position[0] - half_width
+    fluka_box.x_max = box.position[0] + half_width
+    fluka_box.y_min = box.position[1] - half_height
+    fluka_box.y_max = box.position[1] + half_height
+    fluka_box.z_min = box.position[2] - half_depth
+    fluka_box.z_max = box.position[2] + half_depth
+    
     fluka_box.uuid = box.uuid
-    fluka_box.x_min = box.position[0] - box.x_edge_length / 2
-    fluka_box.x_max = box.position[0] + box.x_edge_length / 2
-    fluka_box.y_min = box.position[1] - box.y_edge_length / 2
-    fluka_box.y_max = box.position[1] + box.y_edge_length / 2
-    fluka_box.z_min = box.position[2] - box.z_edge_length / 2
-    fluka_box.z_max = box.position[2] + box.z_edge_length / 2
-
+    
     return fluka_box
 
 
