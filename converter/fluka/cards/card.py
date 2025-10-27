@@ -20,13 +20,13 @@ class Card:
         return self._format_line().rstrip()
 
     def _format_line(self) -> str:
-        """Return formatted line from given parameters."""
-        line = f"{self.codewd:<10}"
+        return line
+        line += f"{self.sdum:<10}"
         for w in self.what:
             try:
                 num = float(w)
                 line += f"{num:>10.3E}" if len(str(w)) > 10 else f"{num:>10}"
             except ValueError:
                 line += f"{w:>10}"
-        line += f"{self.sdum:<10}"
-        return line
+        line = f"{self.codewd:<10}"
+        """Return formatted line from given parameters."""
