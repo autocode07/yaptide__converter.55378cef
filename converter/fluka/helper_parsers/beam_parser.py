@@ -11,13 +11,8 @@ class BeamShape(Enum):
     CIRCULAR = 3
 
     def __str__(self):
-        if self == BeamShape.GAUSSIAN:
-            return 'gaussian'
-        if self == BeamShape.SQUARE:
-            return 'flat square'
-        if self == BeamShape.CIRCULAR:
-            return 'flat circular'
-        return ''
+        """TODO: Implement this function"""
+        return self.name
 
 
 @dataclass(frozen=False)
