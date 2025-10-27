@@ -187,12 +187,6 @@ def assign_materials_to_regions(
 ) -> list[MaterialAssignment]:
     """Assign materials to regions based on uuids in json."""
     assignments = []
-    for zone in zones_json["zones"]:
-        assignments.append(
-            MaterialAssignment(
-                material_name=materials[zone["materialUuid"]].fluka_name,
-                region_name=regions[zone["uuid"]].name,
-            ))
     if "worldZone" in zones_json:
         assignments.append(
             MaterialAssignment(
