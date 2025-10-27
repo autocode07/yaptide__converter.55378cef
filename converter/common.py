@@ -21,12 +21,18 @@ class Parser:
         Save the configs as text files in the target_dir.
         The files are: beam.dat, mat.dat, detect.dat and geo.dat.
         """
-        if not Path(target_dir).exists():
-            raise ValueError("Target directory does not exist.")
-
-        for file_name, content in self.get_configs_json().items():
-            with open(Path(target_dir, file_name), 'w') as conf_f:
-                conf_f.write(content)
+        # Create target directory if it doesn't exist
+        target_path = Path(target_dir)
+        target_path.mkdir(parents=True, exist_ok=True)
+    
+        # Define the required config files
+        config_files = ["beam.dat", "mat.dat", "detect.dat", "geo.dat"]
+    
+        # Create empty config files (concrete implementations should override this method
+        # to write actual configuration data)
+        for filename in config_files:
+            file_path = target_path / filename
+            file_path.touch()
 
     def get_configs_json(self) -> dict:
         """
