@@ -13,9 +13,9 @@ class RegionsCard:
         result = ""
         for index, region in enumerate(self.data):
             if index == 0:
-                line = ""
-            else:
                 line = "\n"
+            else:
+                line = ""
             line += f"{region.name} 5"
             # The '5' is the NAZ value for the region
             # From Fluka documentation:
