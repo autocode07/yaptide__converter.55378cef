@@ -147,14 +147,21 @@ def parse_particle_name(particle_json: dict):
 
 def parse_shape_params(shape_params_json: dict) -> tuple[BeamShape, float, float]:
     """Parse shape params from JSON to FLUKA shape params."""
-    shape = shape_params_json['type']
-    if shape == 'Flat circular':
-        return BeamShape.CIRCULAR, shape_params_json['x'], shape_params_json['y']
-    if shape == 'Flat square':
-        return BeamShape.SQUARE, shape_params_json['x'], shape_params_json['y']
-    if shape == 'Gaussian':
-        return BeamShape.GAUSSIAN, shape_params_json['x'], shape_params_json['y']
-    raise ValueError('Shape type not supported by FLUKA')
+    shape_type = shape_params_json.get('type', 'gaussian').lower()
+    shape_x = float(shape_params_json.get('x', 0))
+    shape_y = float(shape_params_json.get('y', 0))
+    
+    if shape_type == 'gaussian':
+        shape = BeamShape.GAUSSIAN
+    elif shape_type == 'square':
+        shape = BeamShape.SQUARE
+    elif shape_type == 'circular':
+        shape = BeamShape.CIRCULAR
+    else:
+        # Default to gaussian if unknown type
+        shape = BeamShape.GAUSSIAN
+    
+    return shape, shape_x, shape_y
 
 
 def cartesian_to_spherical(coords: tuple[float, float, float]):
