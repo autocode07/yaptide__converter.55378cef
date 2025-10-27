@@ -20,8 +20,12 @@ class AssignmatsCard:
 
     def __str__(self) -> str:
         """Return card as string."""
-        result = ""
-        for material_assignment in self.data:
-            what = [material_assignment.material_name, material_assignment.region_name]
-            result += str(Card(self.codewd, what)) + "\n"
-        return result.strip()
+        if not self.data:
+            return ""
+    
+        lines = []
+        for assignment in self.data:
+            line = f"{self.codewd:<10}{assignment.material:<10}{assignment.region}"
+            lines.append(line)
+    
+        return "\n".join(lines)
