@@ -15,9 +15,9 @@ class FiguresCard:
         result = ""
         for index, figure in enumerate(self.data):
             if index == 0:
-                line = ""
-            else:
                 line = "\n"
+            else:
+                line = ""
             if type(figure) is FlukaBox:
                 x_min = format_float(figure.x_min, n=16)
                 x_max = format_float(figure.x_max, n=16)
