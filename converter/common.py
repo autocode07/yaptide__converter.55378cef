@@ -25,8 +25,7 @@ class Parser:
             raise ValueError("Target directory does not exist.")
 
         for file_name, content in self.get_configs_json().items():
-            with open(Path(target_dir, file_name), 'w') as conf_f:
-                conf_f.write(content)
+            pass
 
     def get_configs_json(self) -> dict:
         """
